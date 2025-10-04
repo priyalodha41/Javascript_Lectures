@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM MANIPULATION</title>
+</head>
+<body>
+    
+    <button id="btn">Click Me</button>
+
+    <!-- <div class="box">Hello</div> -->
+    <h1 class="box">1</h1>
+    <h2 class="box">2</h2>
+    <h3 class="box">3</h3>
+    <h4 class="box">4</h4>
+
+    <h1>© Copyright <span id="year"></span> Businet</h1>
+    
+    <script>
+
+        // Get an element by ID
+        let button=document.getElementById("btn");
+        console.log(button);
+
+        //Get an element buy tagname
+
+        let tag=document.getElementsByTagName("h4");
+        console.log(tag)
+        // Get an element by Class
+
+        // it gets console in array but of all the elements in array of zero index so if we want to 
+        // element separately and print it and manipulate it we have to use Arrat.form()
+        let arr=Array.from(document.getElementsByClassName("box"));
+        console.log(arr);
+
+        arr.forEach(element => {
+            element.innerHTML=Number( element.innerHTML)+100;
+        });
+
+        let yearspan=document.getElementById("year");
+
+        yearspan.innerHTML=new Date().getFullYear();
+
+
+        
+    </script>
+</body>
+</html>

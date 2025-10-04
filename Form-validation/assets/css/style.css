@@ -1,0 +1,31 @@
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    text-decoration: none;
+}
+.validation{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+#form{
+    background-color:blanchedalmond;
+    width: 700px;
+    padding: 15px;
+    border-radius: 13px;
+    box-shadow: 1px 1px 18px rgb(226, 167, 90);
+
+}
+#submitbtn{
+    background-color: rgb(226, 167, 90);
+    font-weight: 600;
+    color: white;
+    box-shadow: 0px 0px 15px rgb(226, 167, 90);
+}
+label{
+    font-size: 17px;
+}

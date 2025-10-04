@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <h1 id="setup"></h1>
+    <h1 id="punchline"></h1>
+    
+    
+    <script>
+        fetch("https://official-joke-api.appspot.com/random_joke") // carrying a promise
+        .then((res)=>{ // to resolve the fetch promise
+            return res.json(); // to convert into readable format and it is also carrying a promise
+        })
+        .then((data)=>{ // to resolve res.json() promise which was return
+            
+            document.getElementById("setup").innerHTML=data.setup;
+            document.getElementById("punchline").innerHTML=data.punchline;
+        })
+        .catch((err)=>{ // if the error came in the api link
+            document.getElementById("setup").innerHTML="Jokes not found";
+            document.getElementById("punchline").innerHTML="Jokes not found";
+        })
+        .finally(()=>{
+
+            // clean up code it will run irrespective of error and successful result
+
+            console.log("Hello india");
+
+        })
+        ;
+
+
+        //then is used to tell the server what to do after the api is being fetched
+    </script>
+</body>
+</html>

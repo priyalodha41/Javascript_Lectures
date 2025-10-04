@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="box border"></div>
+    <br><br>
+    <button id="btn">Click Me
+
+        <!-- <span>Hello india how are u?</span> -->
+    </button>
+    <!-- <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+    <button id="btn">Click Me</button>
+     -->
+    <!-- <input type="text">
+    <input type="number">
+    <input type="range">
+    <input type="email"> -->
+
+    
+    <input type="url" id="img-url">
+
+    <div id="mimg">
+
+    </div>
+
+    <script>
+
+    
+        // //query selector can be used to select div,input elements attributes,id,class etc
+        // let button=document.querySelector("#btn");
+        // //it gives array of all the elements
+        // let btn=document.querySelectorAll("#btn");
+        // console.log(btn);
+
+        // btn.addEventListener("click",function(){
+        //     console.log(button);
+        // })
+
+        // //to select a particular input attribute
+        // let click=document.querySelector(`input[type="range"]`);
+        // //first occurence
+        // let click1=document.querySelector(`input`);
+        // //All the occurrences wrapped up in the array
+        // let click2=document.querySelectorAll(`input`);
+        // console.log(click);
+        // console.log(click1);
+        // console.log(click2);
+
+
+        let btn=document.getElementById("btn");
+        let box=document.querySelector(".box");
+
+        // btn.addEventListener("click",function(){
+            
+
+            // //Multiple properties
+            // box.style.backgroundColor="red";
+            // box.style.borderRadius="50%";
+            // box.style.transform= "translateX(150%)";
+
+
+            // box.classList.add("change");
+            // box.classList.toggle("change");
+            // // box.classList.remove("border");
+            // box.classList.toggle("border");
+
+            // let r=parseInt(Math.random() * 255);
+            // let g=parseInt(Math.random() * 255);
+            // let b=parseInt(Math.random() * 255);
+            // console.log(r,g,b)
+            // box.style.backgroundColor=`rgb(${r}, ${g} ,${b})`;
+        // })
+
+
+        // btn.addEventListener("click",function(e){
+        //     console.log(this); // in this whole button object will come as an object 
+        // })
+        //   btn.addEventListener("click",(e)=>{
+        //     console.log(this); // in this window object will come
+        // })
+
+
+
+        let url=document.getElementById("img-url");
+        let imgmultiple=document.getElementById("mimg");
+
+        btn.addEventListener("click",function(e){
+
+            // let imgElement= document.createElement("img");
+            // imgElement.setAttribute("src",url.value);
+            // imgElement.setAttribute("width", "900px");
+            // // to know what it is stored in that attribute
+            // console.log(imgElement.getAttribute("width"));
+            // console.log(imgElement)
+            // // append is used to append anything at last 
+            // imgmultiple.append(imgElement);
+
+            // // console.log(this.parentElement)
+            // console.log(this.childElementCount)
+            // console.log(this.children)
+        })
+
+
+        //typer- like somewhat happens in google
+
+        url.addEventListener("input",function(e){
+            imgmultiple.innerHTML=e.target.value;
+
+        })
+
+    </script>
+</body>
+</html>

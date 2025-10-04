@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Userdata.....</h1>
+
+    <h3>Name: <span id="name"></span></h3>
+    <h3>Email-address: <span id="mail"></span></h3>
+
+    <script>
+
+    let userdata=JSON.parse(localStorage.getItem("Userdata"));
+   
+
+    document.getElementById('name').innerHTML=userdata.name;
+    document.getElementById('mail').innerHTML=userdata.email;
+
+     
+    </script>
+</body>
+</html>

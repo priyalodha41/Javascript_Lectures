@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <h2>Dog Api</h2>
+
+    <button id="btn">Get dog image</button>
+
+
+    <div id="demo">
+    </div>
+
+
+    <script>
+        //Traditional AJAX
+
+        const button=document.getElementById("btn");
+        const demo = document.getElementById("demo");
+
+
+       button.addEventListener("click",function(){
+            const xhr= new XMLHttpRequest();//Object;
+
+            xhr.open("GET","https://dog.ceo/api/breeds/image/random");// where to send request
+
+            xhr.onload = ()=>{ // what to do when api gets the data
+                let data=JSON.parse(xhr.responseText);
+
+
+                demo.innerHTML=`<img src="${data.message}" alt="" width="400px">`
+            }
+
+            xhr.onerror = () =>{
+                console.log("Promise Failed!!!!");
+            }
+            xhr.send(); // calling of an api
+       })
+ 
+
+    </script>
+</body>
+</html>

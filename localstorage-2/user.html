@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+</head>
+<body>
+    
+
+    <div class="container">
+        <h3 class="text-center mt-3">User Data</h3>
+        <div>
+            <table class="table table-dark table-hover table-stripped mt-4">
+                <thead>
+                    <th>No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </thead>
+                <tbody id="data">
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn btn-primary" id="prev">Prev</button>
+    </div>
+    <script>
+
+          let user = JSON.parse(localStorage.getItem("userdetails")) || [];
+          let data=document.getElementById("data");
+
+
+          function DeleteUser(idx) {
+              user.splice(idx, 1); 
+              localStorage.setItem("userdetails", JSON.stringify(user)); 
+              renderTable(); 
+          }
+
+          function UdpateUser(idx){
+            
+            let Editidx=localStorage.setItem("EditIdx", idx);
+            window.location="./index.html";
+
+          }
+
+        function renderTable() {
+            data.innerHTML = ""; 
+
+            function courses(number){
+                if(number==1){
+                    return "Full Stack Development";
+                }
+                else if(number ==2){
+                    return "UI/UX"
+                }
+                else if(number==3){
+                    return "Video Editing"
+                }
+            }
+
+            user.forEach((item, idx) => {
+                data.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.email}</td>
+                        <td>${courses(item.courses)}</td>
+                        <td> 
+                            <button class="btn btn-danger" onclick="DeleteUser(${idx})">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                            <button class="btn btn-primary" onclick="UdpateUser(${idx})">
+                                <i class="ri-edit-fill"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+           document.getElementById("prev").addEventListener("click",function(){
+                    localStorage.removeItem("EditIdx");
+                    window.location="./index.html";
+            })
+
+        renderTable();
+    </script>
+</body>
+</html>
